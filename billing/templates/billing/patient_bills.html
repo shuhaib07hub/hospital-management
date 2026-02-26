@@ -1,0 +1,66 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}Billing{% endblock %}
+{% block page_title %}My Bills{% endblock %}
+
+{% block content %}
+<main>
+  <section class="recent">
+    <div class="table-card p-4">
+
+      <h3 class="mb-3">Billing History</h3>
+
+      {% if bills %}
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Bill ID</th>
+              <th>Appointment Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th style="width:220px;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for bill in bills %}
+            <tr>
+              <td>#{{ bill.id }}</td>
+              <td>{{ bill.appointment.start_date }}</td>
+              <td>₹ {{ bill.amount }}</td>
+
+              <td>
+                {% if bill.status == 'Paid' %}
+                  <span class="badge bg-success">Paid</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+              </td>
+
+              <td>
+                {% if bill.status == 'Pending' %}
+                  <a href="{% url 'pay_bill' bill.id %}"
+                     class="btn btn-sm btn-primary">
+                     Pay Now
+                  </a>
+                {% else %}
+                  <a href="{% url 'bill_receipt' bill.id %}"
+                     class="btn btn-sm btn-success">
+                     View Receipt
+                  </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted">No bills available.</p>
+      {% endif %}
+
+    </div>
+  </section>
+</main>
+{% endblock %}
+

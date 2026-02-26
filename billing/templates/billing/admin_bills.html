@@ -1,0 +1,23 @@
+{% extends 'adminpanel/dashboard.html' %}
+
+{% block content %}
+<h2>Billing Management</h2>
+
+<table class="table">
+  <tr>
+    <th>Patient</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Date</th>
+  </tr>
+
+  {% for bill in bills %}
+  <tr>
+    <td>{{ bill.patient.user.username }}</td>
+    <td>₹{{ bill.amount }}</td>
+    <td>{{ bill.status }}</td>
+    <td>{{ bill.created_at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

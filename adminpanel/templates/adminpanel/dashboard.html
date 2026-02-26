@@ -1,0 +1,16 @@
+<h2>Admin Dashboard</h2>
+
+<ul>
+    <li>Total Users: {{ users_count }}</li>
+    <li>Doctors: {{ doctors_count }}</li>
+    <li>Patients: {{ patients_count }}</li>
+    <li>Appointments: {{ appointments_count }}</li>
+</ul>
+
+<hr>
+
+<ul>
+    <li><a href="{% url 'manage_users' %}">Manage Users</a></li>
+    <li><a href="{% url 'manage_departments' %}">Manage Departments</a></li>
+    <li><a href="{% url 'manage_appointments' %}">Manage Appointments</a></li>
+</ul>

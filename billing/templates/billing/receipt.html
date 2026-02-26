@@ -1,0 +1,75 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}Bill Receipt{% endblock %}
+{% block page_title %}Bill Receipt{% endblock %}
+
+{% block content %}
+<main>
+  <section class="recent">
+    <div class="table-card p-4">
+
+      <h3 class="mb-4">Payment Receipt</h3>
+
+      <!-- BILL INFO -->
+      <table class="table table-bordered">
+        <tr>
+          <th>Bill ID</th>
+          <td>#{{ bill.id }}</td>
+        </tr>
+        <tr>
+          <th>Appointment Date</th>
+          <td>{{ bill.appointment.start_date }}</td>
+        </tr>
+        <tr>
+          <th>Doctor</th>
+          <td>{{ bill.appointment.doctor.user.get_full_name }}</td>
+        </tr>
+        <tr>
+          <th>Amount Paid</th>
+          <td><strong>₹ {{ bill.amount }}</strong></td>
+        </tr>
+        <tr>
+          <th>Status</th>
+          <td>
+            <span class="badge bg-success">Paid</span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- MEDICAL HISTORY -->
+      {% if medical %}
+      <h4 class="mt-4">Medical Details</h4>
+
+      <table class="table table-bordered">
+        <tr>
+          <th>Diagnosis</th>
+          <td>{{ medical.diagnosis }}</td>
+        </tr>
+        <tr>
+          <th>Prescription</th>
+          <td>{{ medical.prescription }}</td>
+        </tr>
+        <tr>
+          <th>Notes</th>
+          <td>{{ medical.notes }}</td>
+        </tr>
+      </table>
+      {% else %}
+        <p class="text-muted">No medical history found.</p>
+      {% endif %}
+
+      <!-- ACTIONS -->
+      <div class="mt-4">
+        <button onclick="window.print()" class="btn btn-primary">
+          Print Receipt
+        </button>
+
+        <a href="{% url 'patient_bills' %}" class="btn btn-secondary">
+          Back to Bills
+        </a>
+      </div>
+
+    </div>
+  </section>
+</main>
+{% endblock %}

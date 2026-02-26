@@ -1,0 +1,13 @@
+<h2>Departments</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="name" placeholder="Department name" required>
+  <button type="submit">Add</button>
+</form>
+
+<ul>
+{% for dept in departments %}
+  <li>{{ dept.name }}</li>
+{% endfor %}
+</ul>

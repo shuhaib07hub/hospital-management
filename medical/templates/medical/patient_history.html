@@ -1,0 +1,30 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}Medical History{% endblock %}
+{% block page_title %}Medical History{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  {% for history in histories %}
+    <div class="card mb-3">
+      <div class="card-body">
+
+        <h5>Date: {{ history.created_at|date:"d M Y" }}</h5>
+        <p><b>Doctor:</b> {{ history.doctor.user.first_name }}</p>
+
+        <p><b>Diagnosis:</b><br>{{ history.diagnosis }}</p>
+        <p><b>Prescription:</b><br>{{ history.prescription }}</p>
+
+        {% if history.notes %}
+          <p><b>Notes:</b><br>{{ history.notes }}</p>
+        {% endif %}
+
+      </div>
+    </div>
+  {% empty %}
+    <p>No medical history available.</p>
+  {% endfor %}
+
+</div>
+{% endblock %}

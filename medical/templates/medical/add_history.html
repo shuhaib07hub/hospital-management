@@ -1,0 +1,58 @@
+{% extends 'doctors/base.html' %}
+{% load static %}
+
+{% block title %}Add Medical History{% endblock %}
+{% block page_title %}Add Medical History{% endblock %}
+
+{% block content %}
+<main>
+  <div class="medical-history-wrapper">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <i class="bi bi-journal-medical me-2"></i>
+        Medical History
+      </div>
+
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+
+          <!-- Diagnosis -->
+          <div class="mb-3">
+            <label class="form-label">Diagnosis</label>
+            <textarea name="diagnosis"
+                      class="form-control"
+                      placeholder="Enter diagnosis..."
+                      required></textarea>
+          </div>
+
+          <!-- Prescription -->
+          <div class="mb-3">
+            <label class="form-label">Prescription</label>
+            <textarea name="prescription"
+                      class="form-control"
+                      placeholder="Enter prescription details..."
+                      required></textarea>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-4">
+            <label class="form-label">Notes</label>
+            <textarea name="notes"
+                      class="form-control"
+                      placeholder="Additional notes (diet, rest, follow-up)..."></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle me-1"></i>
+            Save Medical History
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</main>
+{% endblock %}

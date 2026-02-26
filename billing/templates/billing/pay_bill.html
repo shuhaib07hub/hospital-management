@@ -1,0 +1,55 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}
+Pay Bill
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Bill Payment</h5>
+        </div>
+
+        <div class="card-body">
+          <p><strong>Bill ID:</strong> {{ bill.id }}</p>
+          <p><strong>Amount:</strong> ₹{{ bill.amount }}</p>
+          <p>
+            <strong>Status:</strong>
+            <span class="badge bg-warning">
+              {{ bill.status }}
+            </span>
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label">Select Payment Method</label>
+              <select name="payment_method" class="form-control" required>
+                <option value="">-- Choose Method --</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success">
+                Pay ₹{{ bill.amount }}
+              </button>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+

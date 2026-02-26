@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>{% block title %}{% endblock title %} - Hospital Management</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'img/icon_app.png' %}">
+
+  <link href="{% static 'css/style-appointments.css' %}" rel="stylesheet">
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet"/>
+  <link href="{% static 'css/base-style.css' %}" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  <link href="{% static 'css/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'css/jquery.dataTables.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/styleblog.css' %}" rel="stylesheet">
+  <link href="{% static 'css/styleblog-responsive.css' %}" rel="stylesheet">
+</head>
+
+<body>
+<input type="checkbox" id="sidebar-toggle">
+
+<div class="sidebar">
+  <div class="sidebar-header pt-4">
+    <div class="text-center">
+      <img src="{% static 'img/white-logo.png' %}" class="img-fluid" style="max-width:170px;">
+    </div>
+    <label for="sidebar-toggle" class="ti-menu-alt"></label>
+  </div>
+
+  <div class="sidebar-menu">
+    <ul>
+
+      <li>
+        <a href="{% url 'patient_dashboard' %}">
+          <i class="bi bi-speedometer2 me-2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'patient_profile' %}">
+          <i class="bi bi-person-circle me-2"></i>
+          <span>Profile</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'patient_blogs' %}">
+          <i>&#9777;&nbsp;&nbsp;</i>
+          <span>Blogs</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'book_appointment' %}">
+          <i class="bi bi-file-medical-fill"></i>
+          <span>&nbsp;&nbsp;Book appointments</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'my_appointments' %}">
+          <i class="bi bi-journals"></i>
+          <span>&nbsp;&nbsp;My appointments</span>
+        </a>
+      </li>
+
+      
+      <li>
+        <a href="{% url 'patient_bills' %}">
+          <i class="bi bi-receipt"></i>
+          <span>&nbsp;&nbsp;Billing</span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'patient_history' %}">
+         <i class="bi bi-journal-medical"></i>
+         <span>Medical History</span>
+        </a>
+      </li>
+
+
+      <br><br>
+
+      <li>
+        <a href="{% url 'logout' %}" class="logout text-dark">
+          <i class="bi bi-box-arrow-left me-3"></i>
+          <span class="d-none d-md-inline">Log Out</span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+<div class="main-content">
+  <header class="d-flex align-items-center">
+    <h2>{% block page_title %}{% endblock page_title %}</h2>
+
+    <a href="{% url 'patient_profile' %}">
+      <img src="{{ request.user.profile_avatar.url }}"
+           style="width:30px;height:30px;border-radius:50%;border:3px solid #424a5b;">
+      <span class="fw-bold fs-6 ms-1 text-dark me-4">
+        {{ request.user.username|truncatechars:"10" }}
+      </span>
+    </a>
+  </header>
+
+  {% block content %}{% endblock content %}
+</div>
+
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>
